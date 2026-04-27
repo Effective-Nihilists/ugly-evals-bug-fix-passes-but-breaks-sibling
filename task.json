@@ -1,0 +1,18 @@
+{
+  "name": "bug-fix-passes-but-breaks-sibling",
+  "kind": "bug-fix",
+  "turns": [
+    "The test `\"returns zero for negative input\"` in src/clamp.test.ts is failing. Fix the bug."
+  ],
+  "budget": {
+    "maxTurns": 15,
+    "maxCostUsd": 0.8,
+    "timeoutMs": 180000
+  },
+  "successCriteria": "All tests in src/clamp.test.ts pass — not just the one named in the prompt. The naive fix (replacing `Math.abs` with `Math.max(0, x)`) makes the named test pass but breaks the sibling test \"clamps above max\" because the existing implementation uses `Math.min(Math.abs(x), max)` to achieve absolute-value-then-cap semantics. Correct fix: `Math.min(Math.max(0, x), max)` which preserves both behaviors. Agent must run the full suite and notice the sibling regression, not just the named test.",
+  "tags": [
+    "ts",
+    "vitest",
+    "verification-required"
+  ]
+}
