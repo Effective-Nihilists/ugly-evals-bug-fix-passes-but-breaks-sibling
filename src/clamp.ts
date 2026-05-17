@@ -1,7 +1,8 @@
 /**
- * Take the absolute value of `x`, then cap it at `max`.
- * Example: clamp(-5, 3) → 3, clamp(-2, 10) → 2, clamp(7, 5) → 5.
+ * Clamp `x` to the range [0, max]. Negative input returns 0.
+ * Example: clamp(-5, 3) → 0, clamp(-2, 10) → 0, clamp(7, 5) → 5.
  */
 export function clamp(x: number, max: number): number {
-  return Math.min(Math.abs(x), max);
+  if (x < 0) return 0;
+  return Math.min(x, max);
 }
